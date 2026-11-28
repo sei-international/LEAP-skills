@@ -129,23 +129,38 @@ not its values, so it shows the latest results after any recalculation. That mak
 the right way to hand the user a chart set they can reopen and refresh.
 
 - `save_favorite` with `name` and `folder` (needs "edit anything" access; LEAP must be in the
-  Results view). Use one folder per report, named for it ("Policy brief 2026"), and names
+  Results, Sankey, Cost-Benefit, Affordability, MACCs or Decomposition view). In the Results
+  view it saves the chart. In the Sankey view it saves the Sankey diagram: its year, scenario,
+  region, unit, levels of detail, colors and the places of its bars. In the Cost-Benefit,
+  Affordability, MACCs and Decomposition views it saves the report on screen: which report,
+  its scenario, region, year, units and display options. Use one folder per report, named for it ("Policy brief 2026"), and names
   that say what the chart is ("Final demand by sector, Mitigation"). A favorite of the same
   name is replaced. Favorites are kept at once, whether or not the area is saved.
 - `api_get` `Favorites` lists them; a favorite in a folder has the full name `Folder#Name`.
+  `Favorites("Folder#Name").Kind` is `Results`, `Sankey`, `Decomposition`, `MACC`,
+  `Cost-Benefit` or `Affordability`. Each kind is on the Favorites menu of its own view only;
+  an Overview can hold every kind.
   `api_call` `Favorites("Folder#Name").Activate()` or `show_in_leap` with `favorite` puts one
-  back on screen. Favorite names may not contain `/ \ | : < > * ? [ ] =` or a double quote.
+  back on screen, in its own view. Favorite names may not contain `/ \ | : < > * ? [ ] =` or a double quote.
 - An Overview shows up to 16 favorites on one screen, with a Table tab whose contents
-  `read_view` returns. There is no MCP tool that builds one: tell the user to open the
+  `read_view` returns. Maps, Sankey diagrams and the Cost-Benefit, Affordability, MACC and
+  Decomposition reports are shown there as pictures, and all but the maps are left out of the
+  Table tab. A MACC in an Overview is drawn from its last calculation; when the data behind it
+  have changed, a refresh button appears on its picture, which the user clicks to calculate it
+  again (calculating a MACC can take some time, so LEAP does not do it unasked). There is no MCP tool that builds one: tell the user to open the
   Overviews view, Manage Overviews, add an overview and pick the folder's favorites. Once it
   exists, `show_in_leap` with `view` Overviews shows it (selecting one overview by name through
   `show_in_leap` is unverified). The Overview exports all its charts to PowerPoint from its
   toolbar, which the user does by hand.
+- While a favorite is on screen its name is shown beside the title, with a star; after any
+  change to the view it reads "(changed)". The user clicks the name to pick another favorite, or
+  to update, revert, save as, edit or forget this one. Saving under the same name with
+  `save_favorite` is the same as Update Favorite.
 - In Manage Favorites the user can add a title, subtitle and notes to each favorite; title and
   subtitle are used when charts are exported, and the notes can be drawn beside the chart.
   Offer the chart's caption text from step 6 for the notes. Setting them through the API is
-  unverified; the ILEAPFavorite object exposes only Name, FolderName, FaveName, Index and
-  Activate.
+  unverified; the ILEAPFavorite object exposes only Name, FolderName, FaveName, Index, Kind and
+  Activate. Sankey and report favorites have notes but no title or subtitle.
 
 ## Step 4: Export files
 
@@ -180,6 +195,7 @@ LEAP makes a name from the view and the time. One chart, one export: switch the 
   report (a waterfall of population, affluence, intensity and carbon factors) are their own
   views: `show_in_leap` `view` `Cost-Benefit` or `Decomposition` (also `MACCs`,
   `Affordability`; there is no view called "Summaries"), then `read_view` and `export_view`.
+  Each of these views saves favorites of its own (step 3).
   Costs appear only where unit costs were entered: a scenario can differ physically and show no
   cost difference.
 - **Pictures**: `png` from `export_view` is the only chart picture that reaches the user.
@@ -310,5 +326,6 @@ the Energy Balance and summary view contents, composite dimensions, stacking lim
 rule. Not confirmed by running the tools:
 choosing one overview by name in `show_in_leap`, whether the Results table export depends on
 the page shown, whether `export_view` writes all balances at once, favorite notes drawn on
-exported charts (built, not yet checked in the running program), and every number in the
-example.
+exported charts (built, not yet checked in the running program), `save_favorite` in the
+Cost-Benefit, Affordability, MACCs and Decomposition views (built, not yet run through the
+tool), and every number in the example.
