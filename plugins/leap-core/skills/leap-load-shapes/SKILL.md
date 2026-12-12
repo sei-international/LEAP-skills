@@ -190,7 +190,14 @@ slice setup on the Time Slices screen; the API is for scripted builds.
   `YearlyShape(Flatter)` in the scenario (read as end-year shape, interpolated from the base).
 - A new yearly shape: `api_call` `YearlyShapes.Add("name", type)` (type 0 energy, 1 peak,
   2 availability, 3 merit order; default 0). It starts with 100 / number of slices in every slice,
-  not weighted by hours, so set every value: `api_set` `YearlyShapes("name").Value("slice")`.
+  not weighted by hours, so set every value. All slices in one call: `api_call`
+  `YearlyShapes("name").SetValues([v1, v2, ...])`, one value per slice in the order of
+  `TimeSlices`; one slice: `api_set` `YearlyShapes("name").Value("slice")`. From a year of hourly
+  data: `api_call` `YearlyShapes("name").SetHourlyValues([...])` with 8760 values, starting at
+  the first hour of January 1; LEAP keeps the hourly values with the shape and works the slice
+  values out again whenever the time slices change, so prefer it when hourly data exist.
+  Read them back with `api_get` `YearlyShapes("name").Values` and `.HourlyValues` (a long list
+  comes in parts: `first_item`, `max_items` up to 10000).
   Negative values are refused; values above 100 are not. `YearlyShapes.Delete` refuses while any
   expression uses the shape. Renaming keeps expressions valid (they store the ID).
 - Time slices: `api_call` `TimeSlices.Add("name", hours)` (whole hours 1 to 8760, appended, dispatch
@@ -201,7 +208,7 @@ slice setup on the Time Slices screen; the API is for scripted builds.
   hourly data where it has any, and otherwise **erases its values**, exactly as the Time Slices
   screen does. A system load shape of zeros then fails every calculation with "System Yearly
   Shape load fractions sum to 0.0000", and a save (including `save_version`) writes the damage to
-  disk. Before touching slices: record every `YearlyShapes(i).Value(slice)`; after: create all
+  disk. Before touching slices: record every `YearlyShapes(i).Values`; after: create all
   slices first, then restore or re-enter the shapes. Say this to the user before starting.
 - The obsolete slice members (BeginHour, EndHour, BeginDate, EndDate, Monday..Sunday) answer 0,
   empty or false; use Hours and CumulativeHours.
