@@ -8,7 +8,7 @@ non-energy emissions, read results and the energy balance, write a report and mo
 
 Each skill is a folder with a `SKILL.md` file and sometimes a `references/` folder, in the open
 [Agent Skills](https://agentskills.io) format that Claude Code, Claude.ai, OpenAI Codex,
-Google Antigravity, Cursor and other tools read. The skills complement the LEAP MCP server: the server's
+Google Antigravity and other tools read. The skills complement the LEAP MCP server: the server's
 own guide says how to call its tools; a skill says how to do a modeling task with them.
 
 ## What you need
@@ -81,12 +81,12 @@ of the same name, Claude Code asks which, or you write the plugin name in front:
 3. The skill is then on for your account. The desktop app and Cowork read the same list:
    **Customize** in the desktop app's sidebar shows it.
 
-### Codex, Google Antigravity, Cursor and other tools
+### Codex, Google Antigravity and other tools
 
 These tools read the same `SKILL.md` format. Copy the skill folder (not the zip) into the tool's
 skills directory and restart the tool. The directory name differs by tool; its documentation
 names it (for example a `skills/` folder under the tool's configuration directory, or the
-project's `.agents/skills/` or `.cursor/skills/` folder).
+project's `.agents/skills/` folder).
 
 ### ChatGPT
 
