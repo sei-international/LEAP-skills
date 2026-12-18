@@ -243,10 +243,9 @@ leap-demand-modeling ("Adding branches") has the general route; for transport:
    100%, so LEAP refuses the new technology (and the same change of method on an existing
    one) and names the category. Do not work around the refusal: add the technology under a
    sector or subsector that already uses the method, or under a new one made for it beside
-   the others at a level with no shares. Where LEAP allows the switch, deleting the new
-   branch does not put the method back: `api_set` `Branches("...").Property("DMDMethod")` back
-   to its old value (0 for activity analysis) on each category, from the top down, and check
-   that Activity Level is back.
+   the others at a level with no shares. Where LEAP allows the switch, deleting the last
+   stock turnover or transport technology below a category puts the category, and those above
+   it, back on activity analysis with their Activity Level.
 2. `api_call` `AddBranch("Demand\Transport\Passenger\Cars", "Electric Car", "Demand Technology",
    "Fuel=Electricity; dActivityDataDMDMethod=2")`. Method 0 is Activity Level, 1 Stock
    Turnover, 2 Transport Stock Turnover, 3 Total Energy. A category is `"Demand Category"`.
