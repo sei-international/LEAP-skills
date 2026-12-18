@@ -238,14 +238,15 @@ leap-demand-modeling ("Adding branches") has the general route; for transport:
    category holding them a technology. When LEAP refuses, report its reason; do not force it.
    **The method belongs to the whole line of categories above the technology**: adding a
    transport stock turnover technology switches every category above it (up to the sector) to
-   that method, and those categories then lose their Activity Level. In a sector built with
-   activity analysis this breaks the shares of the neighboring branches ("Activity shares
-   under branch ... sum to ...") and deleting the new branch does not put the method back. So
-   before adding, read `api_get` `Branches("...").Property("DMDMethod")` on each category
-   above; add the technology only under a sector or subsector that already uses the method,
-   or under a new one made for it beside the others at a level with no shares. If the method
-   of a category did change, `api_set` the same property back to its old value (0 for activity
-   analysis) on each one, from the top down, and check that Activity Level is back.
+   that method, and those categories then lose their Activity Level. Where one of them holds a
+   share beside neighbors that also hold shares, the neighbors' shares would no longer sum to
+   100%, so LEAP refuses the new technology (and the same change of method on an existing
+   one) and names the category. Do not work around the refusal: add the technology under a
+   sector or subsector that already uses the method, or under a new one made for it beside
+   the others at a level with no shares. Where LEAP allows the switch, deleting the new
+   branch does not put the method back: `api_set` `Branches("...").Property("DMDMethod")` back
+   to its old value (0 for activity analysis) on each category, from the top down, and check
+   that Activity Level is back.
 2. `api_call` `AddBranch("Demand\Transport\Passenger\Cars", "Electric Car", "Demand Technology",
    "Fuel=Electricity; dActivityDataDMDMethod=2")`. Method 0 is Activity Level, 1 Stock
    Turnover, 2 Transport Stock Turnover, 3 Total Energy. A category is `"Demand Category"`.
