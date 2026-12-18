@@ -30,6 +30,7 @@ scenario. Years before the first scenario year are the same in every scenario.
 |---|---|
 | A number or a series for one variable at one branch, one or more scenarios | `get_values` |
 | The same by fuel, effect, time slice, vintage, cost category | `get_values` with `filter` |
+| A name the branch has as both an input and a result (Maximum Availability, Planning Reserve Margin, Imports, Exports) | `get_values` with `kind` `result` or `data` |
 | A table that brings dimensions together (branches × fuels, a balance, a cost-benefit summary) | `show_in_leap` to put the view on screen, then `read_view` |
 | To see it in LEAP, or a saved chart | `show_in_leap` (with `favorite` for a saved chart) |
 | A file to keep | `export_view` (csv, excel, png, svg) |

@@ -164,9 +164,11 @@ names from `get_branch`; LEAP's standard ones:
 | `Self-sufficiency` | Indigenous production as a percent of total requirements (primary supply plus unmet). Read it with no `unit`. |
 
 - **`Imports`, `Exports` and `Unmet Requirements` are each the name of a data variable and of
-  a result.** `get_values` gives the data variable while LEAP shows the Analysis view and the
-  result only while it shows the Results view: call `show_in_leap` with `view` Results first,
-  and check `kind` in the answer (`result`, not `data`).
+  a result.** Give `get_values` the argument `kind`: `result` for what LEAP calculated, `data`
+  for what the user entered. Without it the tool follows the view LEAP is showing (the result in
+  the Results view, the data variable otherwise) and says so in `kindNote`. In LEAP before
+  2027.1 there is no `kind`: call `show_in_leap` with `view` Results first, and check `kind` in
+  the answer.
 - `Self-sufficiency` at `Resources`, `Resources\Primary` or `Resources\Secondary` is the ratio
   for that whole category: its production divided by its requirements (Freedonia: about 55% at
   `Resources` in 2020). Read for several regions together (Regions=All in the Results view),
