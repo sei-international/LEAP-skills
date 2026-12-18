@@ -170,9 +170,10 @@ names from `get_branch`; LEAP's standard ones:
 - `Self-sufficiency` at `Resources`, `Resources\Primary` or `Resources\Secondary` is the ratio
   for that whole category: its production divided by its requirements (Freedonia: about 55% at
   `Resources` in 2020). Read for several regions together (Regions=All in the Results view),
-  it is the regions' production divided by the regions' requirements. With regions on the
-  chart's legend or axis each region shows its own figure; ignore the table's Total row there,
-  which adds the percentages, as region groups on an axis do. In LEAP before 2027.1 a
+  it is the regions' production divided by the regions' requirements, and a region group on an
+  axis shows the same for its regions. With regions on the chart's legend or axis each region
+  shows its own figure, and the table has no Total there: for this result LEAP totals only
+  across fuels, since percentages do not add across regions, years or scenarios. In LEAP before 2027.1 a
   category gave the fuels' percentages added together, regions were added too, and `Primary
   Requirements` read 0; there, divide `Indigenous Production` by `Primary Supply` yourself.
 - At a **module**, `get_branch` lists the module's own import, export and unmet results (named
