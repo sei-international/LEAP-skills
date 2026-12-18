@@ -158,7 +158,7 @@ names from `get_branch`; LEAP's standard ones:
 | `Indigenous Production` | Energy produced within the area (primary resources). |
 | `Imports`, `Exports` | Imports into and exports from the area, primary and secondary. In multi-region areas also `Imports from Beyond Area` and `Exports to Beyond Area`. |
 | `Primary Supply` | Production plus imports minus exports (plus supply from stocks, when stock changes are in use). |
-| `Primary Requirements` | Primary energy requirements of the area by fuel. |
+| `Primary Requirements` | What the area needs of each fuel: primary supply plus what stays unmet. |
 | `Reserves` | Remaining reserves of the depletable resources. |
 | `Unmet Requirements` | What ultimately stays unmet after all modules and all trade. |
 | `Self-sufficiency` | Indigenous production as a percent of total requirements (primary supply plus unmet). Read it with no `unit`. |
@@ -167,10 +167,12 @@ names from `get_branch`; LEAP's standard ones:
   a result.** `get_values` gives the data variable while LEAP shows the Analysis view and the
   result only while it shows the Results view: call `show_in_leap` with `view` Results first,
   and check `kind` in the answer (`result`, not `data`).
-- **Read `Self-sufficiency` at one fuel, never at `Resources` or `Resources\Primary`**: at a
-  category LEAP adds up the percentages of the fuels below (Freedonia gives 300). For the
-  whole area divide `Indigenous Production` by `Primary Supply` at `Resources` yourself.
-  `Primary Requirements` may read 0 at `Resources`; read it at the fuels.
+- `Self-sufficiency` at `Resources`, `Resources\Primary` or `Resources\Secondary` is the ratio
+  for that whole category: its production divided by its requirements (Freedonia: about 55% at
+  `Resources` in 2020). In a multi-region area read it one region at a time: a sum over
+  regions adds the regions' percentages. In LEAP before 2027.1 a category gave the fuels'
+  percentages added together and `Primary Requirements` read 0; there, divide `Indigenous
+  Production` by `Primary Supply` at `Resources` yourself.
 - At a **module**, `get_branch` lists the module's own import, export and unmet results (named
   `Imports into Module`, `Exports from Module` and `Unmet Requirements` in LEAP's list of
   results) and `Module Energy Balance`. A module's unmet requirements may still be met lower

@@ -116,7 +116,7 @@ connected to LEAP's MCP server.
 | `leap-costs` | Cost data, costing settings and the cost boundary, social cost and cost-benefit results, MACC and levelized costs. |
 | `leap-emissions` | Emission factors and effect branches, GWP sets, non-energy effects, environment results, and the IBC air-pollution and health add-on. |
 | `leap-optimization` | Least-cost optimization with NEMO: modes, requirements, data, constraints, reading results, the infeasibility routine. |
-| `leap-multi-region` | Regions, region inheritance and groups, trade and transmission between regions, reading results per region or summed. |
+| `leap-multi-region` | Regions, a template region, region inheritance and groups, hiding branches by region, trade and transmission between regions, reading results per region or summed. |
 | `leap-model-review` | A read-only audit checklist for a whole area before it is used for a report, with a findings list. |
 | `leap-load-shapes` | Time slices, load shapes and yearly shapes, how dispatch uses them, reading time-sliced results. |
 | `leap-tags-indicators` | Tags and tag filters, indicator branches, user variables, for custom groupings and reporting. |

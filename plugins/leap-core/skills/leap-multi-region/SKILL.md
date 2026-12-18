@@ -1,11 +1,11 @@
 ---
 name: leap-multi-region
-description: Work with a LEAP area that has several regions (provinces, states, countries) through the LEAP MCP tools. Use when the user mentions a region or regions, a multi-region or multi-country model, provinces or countries in one model, a region group, a Template region, a region that inherits from another region, transmission between regions, regional imports or exports, or wants a result for one region, for all regions together ("all regions total"), or by region group. Covers how a multi-region area is organized, finding the regions and which are calculated, reading and writing expressions in one region versus its parent, region groups, imports, exports and transmission lines between regions, reading results per region, summed or by group, the LCDS country mapping, performance, and common mistakes.
+description: Work with a LEAP area that has several regions (provinces, states, countries) through the LEAP MCP tools. Use when the user mentions a region or regions, a multi-region or multi-country model, provinces or countries in one model, a region group, a Template region, a region that inherits from another region, a branch hidden in some regions or a tree that differs by region, transmission between regions, regional imports or exports, or wants a result for one region, for all regions together ("all regions total"), or by region group. Covers how a multi-region area is organized, a template region that is not calculated, finding the regions and which are calculated, reading and writing expressions in one region versus its parent, hiding branches by region, region groups, imports, exports and transmission lines between regions, reading results per region, summed or by group, the LCDS country mapping, performance, and common mistakes.
 metadata:
   author: Stockholm Environment Institute
   leap-version: "2026.9 or later"
   mcp-tools: leap_status, get_area, get_branch, get_expression, get_values, set_expression, set_expressions, show_in_leap, read_view, api_get, api_set, api_call, api_describe, search_help, read_help_topic
-  tested-on: "Africa 3.0 (55 regions), LEAP 2026.9.0.18, 2026-11-06 (read-only; results were out of date, so sums over regions were not read)"
+  tested-on: "Africa 3.0 (55 regions), LEAP 2026.9.0.18, 2026-11-06 (read-only); a two-region copy of Freedonia, LEAP 2027.0.0.13, 2026-12-18 (inheritance from a parent region, a branch hidden in one region, the sum over regions)"
   status: draft for review
 ---
 
@@ -19,9 +19,12 @@ results for one region or summed across regions. This skill follows the rules in
 
 ## 1. How a multi-region area is organized
 
+- **One region only: no regions anywhere.** Every area has at least one region. While it has
+  only one, LEAP leaves the regions dimension out of the Results and Energy Balance views (no
+  Regions choice for an axis or legend, no region selector), and the user may never have seen
+  the word. Do not offer results "by region" there; `get_area` lists the single region.
 - **Same tree in every region.** Branches, variables, scenarios, fuels and units are shared.
-  Only the expressions differ. (A branch can be hidden in some regions with Tree: Select
-  Visible Branches; a hidden branch is left out of that region's calculation.)
+  Only the expressions differ, and a branch can be hidden in some regions (section 5a).
 - **One expression per branch, variable, scenario and region.** A cell is addressed by all four.
   Every tool that reads or writes an expression takes `region`; without it you get the region
   LEAP is showing (`get_area` → `selectedInLEAP`).
@@ -31,8 +34,14 @@ results for one region or summed across regions. This skill follows the rules in
   Mitigation (B), Mitigation (A), Baseline (B), Baseline (A), Current Accounts (B), Current
   Accounts (A), default (help: Expression Search Example Four).
 - **The "Template" pattern.** Many areas have a region named Template (or similar) that is not
-  a place: every real region inherits from it and it is not calculated. Shared data go in the
-  Template; a real region holds only its own numbers. The help's own example uses this pattern.
+  a place: it holds the standard data and expressions of the model, every real region inherits
+  from it, and it is not calculated (its Calculated box is off), so it costs no calculation time
+  and never appears in results or in a sum over regions. A real region holds only the numbers
+  that differ. Expressions that work in any region belong there: a share, an intensity, an
+  efficiency, a growth rule, or a formula that refers to a Key Assumption, since each region
+  evaluates the inherited formula with its own Key Assumption values. Absolute numbers of one
+  place (population, capacity, a base-year activity level) belong in that region. The help's
+  own example uses this pattern (help: Regions).
 - **Calculated or not.** The Regions screen's "Calculated" column says which regions are
   calculated and shown in results. In the tools this is `get_area` → `includedInResults` and
   `api_get` `Regions("name").ResultsShown`.
@@ -105,13 +114,49 @@ Agenda 2063, Activity Level of a calibration branch held a stray 0.6787 entered 
 so Benin ignored every Template change to that cell in that scenario.
 
 To let the child inherit again, the child's cell must be **blank**, not a copy of the parent's
-expression. Whether `set_expression` with an empty expression clears the cell through the tools
-is **unverified** (an earlier API test could not clear an override that way); when in doubt, tell
-the user which cell to clear in LEAP (Analysis view, that region and scenario, delete the
-expression) and check afterwards with `get_expression`.
+expression. No tool can blank a cell: `set_expression` with an empty expression is refused ("No
+expression given"). Tell the user which cell to clear in LEAP (Analysis view, that region and
+scenario, delete the expression) and check afterwards with `get_expression`. For the same
+reason, think before writing a region's own value: it cannot be taken back through the tools.
 
 Also check scenarios: a value in the child's *Baseline* hides the Template's *Current Accounts*
 for every scenario under Baseline, in that region only.
+
+## 5a. A tree that differs by region: hiding branches
+
+The tree is the same in every region, but a branch can be **hidden** in one or more regions.
+This is how one area holds regions with different structures (district heating in the north
+only, a refinery in one country, rural non-electrified households where they exist) and still
+gives totals of demand, supply, resources and emissions across all regions: every region uses
+the same branches where it has them.
+
+- **In LEAP:** Tree: Select Visible Branches. The screen shows the tree with a box per branch
+  for the chosen regions; Next Hidden jumps to the next hidden branch and Unhide All shows
+  every branch in a region. A hidden branch can also be shown again by right-clicking the tree
+  and choosing Unhide. Only Demand, Transformation, Key Assumption, Non Energy and Indicator
+  branches can be hidden: in Demand, categories and technologies; in Transformation, whole
+  modules or single processes (help: Select Visible Branches).
+- **Through the tools:** `api_get` `Branches("<full name>").Visible("<region>")` reads it and
+  `api_set` on the same path, value `true` or `false`, writes it (at "add and edit anything",
+  and only with the user's agreement). Hiding a branch hides every branch below it; showing it
+  shows every branch below it and every branch above it. It is refused for "All Regions".
+- **What hiding does.** A hidden branch is not in that region's tree and is left out of that
+  region's calculation. Its data are not deleted. `get_branch` still describes it, but
+  `get_values` for that region is refused ("Branch ... is not in region ..."), and
+  `Branches.Count` and a branch's `Index` leave it out while that region is the active one.
+- **Shares must still add up.** Hiding one of several branches that share an activity leaves
+  the others short in that region, and the calculation stops with "Activity shares under
+  branch ... sum to ...". Give the remaining branches shares that sum to 100 in that region (in
+  Current Accounts and in each scenario that sets them) before calculating. The same goes for
+  process shares and other sets that must total 100.
+- **Totals still work.** A sum over regions (`Regions=All` or a region group) adds what each
+  region has; a region where the branch is hidden contributes nothing for it. Tested: with
+  Rural households hidden in one of two regions, the household total over both regions was the
+  sum of the two regions' own totals.
+- **Hidden or zero?** Hiding is for a structure a region does not have. For something a region
+  has little of, a zero activity or share keeps the branch visible and is easier to follow.
+- With a Template region, keep every branch visible in the Template, so that the shared
+  expressions have somewhere to live, and hide by real region.
 
 ## 6. Region groups
 
@@ -244,6 +289,8 @@ once on the Settings: Scope screen instead.
   only in energy system optimization scenarios with Transmission Networks on.
 - Putting `Transmission Capacity` in as Step or Interp (the help says a plain number).
 - Mixing the fraction method and the regional-import method in one model.
+- Hiding a branch in a region and leaving its neighbors' shares short of 100 there.
+- Offering results by region in an area with one region.
 - Changing which regions are calculated, or the active region, without telling the user.
 
 ## Example (illustrative; the write and the sums were not run against the area)
