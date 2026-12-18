@@ -64,7 +64,8 @@ sample scripts APIFullTest.vbs and APIFullTest.py in the common scripts folder e
 - `api_call` runs display methods and question methods at every level (`Favorites("x").Activate()`,
   `ChartOptionNames("json")`, `CheckLegalName("...")`, `Fuels.Exists("Coal")`), and, with "edit
   anything", methods that change the area (`Fuels.Add(...)`, `AddBranch(...)`,
-  `Branches("...").Delete()`, `MoveUp()`).
+  `Branches("...").Delete()`, `MoveUp()`, and `MoveTo(...)` and `CopyTo(...)`, which move or copy
+  a branch with everything below it and all its data: see leap-copy-move-branches).
 - Wrap many changes in `BeginBulkUpdate()` ... `EndBulkUpdate()` so LEAP refreshes once.
 - Refused: saving, opening or deleting areas, versions, printing, exporting, anything that names or
   runs a script, deprecated members. Say so rather than hunting for a way round.

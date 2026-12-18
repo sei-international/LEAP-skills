@@ -109,6 +109,7 @@ connected to LEAP's MCP server.
 | `leap-troubleshooting` | From LEAP's message to the cell: calculation errors, stale or odd results, Transformation and emissions gaps, optimization infeasibility, tool refusals, slow calculations. |
 | `leap-api-scripting` | Reaching the rest of LEAP through `api_describe`, `api_get`, `api_set` and `api_call`, and writing VBScript or Python scripts for the Script Editor or outside LEAP. |
 | `leap-lcds` | The LEAP Cloud Data Server: its data sets, the web service that lists and retrieves them, and the LEAP expression that links to a series. |
+| `leap-copy-move-branches` | Moving, copying and reordering branches in the tree with Branch.MoveTo, CopyTo, MoveUp and MoveDown: what travels with a branch, where each kind may go, and checks afterward. |
 | `leap-milestones` | Milestones on Results charts: what they are, listing, adding, changing and removing them, and the chart options that show them. |
 | `leap-uncertainty` | Stochastic (Monte Carlo-style) analysis: Vary and VaryGroup, the stochastic settings, running samples, reading statistics and percentiles. |
 | `leap-costs` | Cost data, costing settings and the cost boundary, social cost and cost-benefit results, MACC and levelized costs. |
