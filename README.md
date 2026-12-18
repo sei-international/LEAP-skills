@@ -3,16 +3,17 @@
 Skills are short instruction files that teach an AI assistant how to do a kind of work well.
 These skills teach an assistant how to work with [LEAP](https://leap.sei.org), the Low Emissions
 Analysis Platform from the Stockholm Environment Institute (SEI), through LEAP's MCP server:
-how to read a model, write expressions, build scenarios, read results, write a report and more.
+how to start a new area, read a model, write expressions, build scenarios, model transport and
+non-energy emissions, read results and the energy balance, write a report and more.
 
 Each skill is a folder with a `SKILL.md` file and sometimes a `references/` folder, in the open
 [Agent Skills](https://agentskills.io) format that Claude Code, Claude.ai, OpenAI Codex,
-Gemini CLI, Cursor and other tools read. The skills complement the LEAP MCP server: the server's
+Google Antigravity, Cursor and other tools read. The skills complement the LEAP MCP server: the server's
 own guide says how to call its tools; a skill says how to do a modeling task with them.
 
 ## What you need
 
-- **LEAP 2026.9.0.19 or later.** Earlier versions lack tool fixes the skills rely on.
+- **LEAP 2027.1.0.0 or later.** Earlier versions lack tools and tool fixes the skills rely on.
 - In LEAP, switch on **Allow AI assistants to interact with LEAP using LEAP's MCP Server**
   (Settings, Scripts & AI tab) and connect your assistant to the server as the LEAP help describes.
 - An area open in LEAP while you work.
@@ -23,7 +24,7 @@ whether an assistant may read, change or calculate the model.
 ## Using the skills
 
 **Most LEAP users need nothing from this page.** LEAP installs the `leap-core` skills with the
-program and places them where Claude Code, Codex and Gemini CLI look, under your own user folder,
+program and places them where Claude Code and Codex look, under your own user folder,
 the first time each LEAP version starts. The switch **Enable LEAP AI skills** on LEAP's
 Settings, Scripts & AI tab turns them on and off. LEAP's MCP server also offers every skill as a
 prompt, so an assistant connected to LEAP can use them without any files at all. Come here when
@@ -80,7 +81,7 @@ of the same name, Claude Code asks which, or you write the plugin name in front:
 3. The skill is then on for your account. The desktop app and Cowork read the same list:
    **Customize** in the desktop app's sidebar shows it.
 
-### Codex, Gemini CLI, Cursor and other tools
+### Codex, Google Antigravity, Cursor and other tools
 
 These tools read the same `SKILL.md` format. Copy the skill folder (not the zip) into the tool's
 skills directory and restart the tool. The directory name differs by tool; its documentation
@@ -120,15 +121,15 @@ connected to LEAP's MCP server.
 | `leap-load-shapes` | Time slices, load shapes and yearly shapes, how dispatch uses them, reading time-sliced results. |
 | `leap-tags-indicators` | Tags and tag filters, indicator branches, user variables, for custom groupings and reporting. |
 | `leap-user-variables` | Defining user variables, units, visibility by branch type, tree position, tags and scenario, categories and colors, limits, Key Assumptions versus user variables, reading them in Results. |
-| `leap-new-area` | Starting a new area: what to ask first, `create_area`, years, scope, units and fuels, a first Demand structure and module, a baseline, a first calculation and balance check. Needs LEAP 2027.0 or later. |
-| `leap-scenarios` | The scenario tree as a whole: inheritance, additional scenarios and packages of measures, adding, renaming and deleting, which scenarios are calculated, housekeeping. Needs LEAP 2027.0 or later. |
-| `leap-versions-backup` | Saved and unsaved changes, saving a version before large changes, going back to one with `revert_version`, backups and sharing (the user's part), the log of changes. Needs LEAP 2027.0 or later. |
-| `leap-energy-balance` | Reading the Energy Balance: rows, columns and signs, putting it on screen and reading it, checking the base year against national statistics, tracing a wrong cell. Needs LEAP 2027.0 or later. |
-| `leap-resources-trade` | Resources, reserves and yields, imports and exports, unmet requirements, how module import and shortfall rules reach Resources, reading where a fuel came from. Needs LEAP 2027.0 or later. |
-| `leap-fuels` | The fuels of an area: properties and what each is used for, the fuel of a branch, adding a fuel by copying one, renaming and deleting, fuel groups. Needs LEAP 2027.0 or later. |
-| `leap-units` | Units, scaling factors and per-units of variables, converting results, what a unit change does and does not convert, units in expressions, the usual factor errors. Needs LEAP 2027.0 or later. |
-| `leap-transport` | Transport in depth: choosing activity analysis or vehicle stock turnover, the stock, sales, mileage and fuel economy variables, lifecycle profiles, calibration, policies, results. Needs LEAP 2027.0 or later. |
-| `leap-non-energy` | Emissions that do not come from burning fuel: the Non Energy part of the tree, effect loadings, an IPCC-sector structure, results beside energy emissions, costs. Needs LEAP 2027.0 or later. |
+| `leap-new-area` | Starting a new area: what to ask first, `create_area`, years, scope, units and fuels, a first Demand structure and module, a baseline, a first calculation and balance check. |
+| `leap-scenarios` | The scenario tree as a whole: inheritance, additional scenarios and packages of measures, adding, renaming and deleting, which scenarios are calculated, housekeeping. |
+| `leap-versions-backup` | Saved and unsaved changes, saving a version before large changes, going back to one with `revert_version`, backups and sharing (the user's part), the log of changes. |
+| `leap-energy-balance` | Reading the Energy Balance: rows, columns and signs, putting it on screen and reading it, checking the base year against national statistics, tracing a wrong cell. |
+| `leap-resources-trade` | Resources, reserves and yields, imports and exports, unmet requirements, how module import and shortfall rules reach Resources, reading where a fuel came from. |
+| `leap-fuels` | The fuels of an area: properties and what each is used for, the fuel of a branch, adding a fuel by copying one, renaming and deleting, fuel groups. |
+| `leap-units` | Units, scaling factors and per-units of variables, converting results, what a unit change does and does not convert, units in expressions, the usual factor errors. |
+| `leap-transport` | Transport in depth: choosing activity analysis or vehicle stock turnover, the stock, sales, mileage and fuel economy variables, lifecycle profiles, calibration, policies, results. |
+| `leap-non-energy` | Emissions that do not come from burning fuel: the Non Energy part of the tree, effect loadings, an IPCC-sector structure, results beside energy emissions, costs. |
 
 Every skill was tried in a fresh assistant session on a sample area (Freedonia, which ships with
 LEAP, or a larger model where the subject needed one) and revised from the findings. Each
