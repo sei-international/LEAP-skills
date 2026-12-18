@@ -169,10 +169,12 @@ names from `get_branch`; LEAP's standard ones:
   and check `kind` in the answer (`result`, not `data`).
 - `Self-sufficiency` at `Resources`, `Resources\Primary` or `Resources\Secondary` is the ratio
   for that whole category: its production divided by its requirements (Freedonia: about 55% at
-  `Resources` in 2020). In a multi-region area read it one region at a time: a sum over
-  regions adds the regions' percentages. In LEAP before 2027.1 a category gave the fuels'
-  percentages added together and `Primary Requirements` read 0; there, divide `Indigenous
-  Production` by `Primary Supply` at `Resources` yourself.
+  `Resources` in 2020). Read for several regions together (Regions=All in the Results view),
+  it is the regions' production divided by the regions' requirements. With regions on the
+  chart's legend or axis each region shows its own figure; ignore the table's Total row there,
+  which adds the percentages, as region groups on an axis do. In LEAP before 2027.1 a
+  category gave the fuels' percentages added together, regions were added too, and `Primary
+  Requirements` read 0; there, divide `Indigenous Production` by `Primary Supply` yourself.
 - At a **module**, `get_branch` lists the module's own import, export and unmet results (named
   `Imports into Module`, `Exports from Module` and `Unmet Requirements` in LEAP's list of
   results) and `Module Energy Balance`. A module's unmet requirements may still be met lower
