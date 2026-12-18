@@ -4,7 +4,7 @@ description: Manage the whole set of scenarios in a LEAP area through the LEAP M
 metadata:
   author: Stockholm Environment Institute
   leap-version: "2027.0 or later"
-  mcp-tools: leap_status, get_area, get_branch, get_expression, get_values, add_scenario, rename_scenario, delete_scenario, set_expression, set_expressions, api_describe, api_get, api_set, api_call, calculate, get_changes, save_version, show_in_leap
+  mcp-tools: leap_status, get_area, get_branch, get_expression, get_values, add_scenario, rename_scenario, delete_scenario, set_expression, set_expressions, clear_expression, api_describe, api_get, api_set, api_call, calculate, get_changes, save_version, show_in_leap
   tested-on: "LEAP 2027.0.0.13, Freedonia, 2026-12-18"
   status: draft for review
 ---

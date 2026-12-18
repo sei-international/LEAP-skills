@@ -4,7 +4,7 @@ description: Work with a LEAP area that has several regions (provinces, states, 
 metadata:
   author: Stockholm Environment Institute
   leap-version: "2026.9 or later"
-  mcp-tools: leap_status, get_area, get_branch, get_expression, get_values, set_expression, set_expressions, show_in_leap, read_view, api_get, api_set, api_call, api_describe, search_help, read_help_topic
+  mcp-tools: leap_status, get_area, get_branch, get_expression, get_values, set_expression, set_expressions, clear_expression, show_in_leap, read_view, api_get, api_set, api_call, api_describe, search_help, read_help_topic
   tested-on: "Africa 3.0 (55 regions), LEAP 2026.9.0.18, 2026-11-06 (read-only); a two-region copy of Freedonia, LEAP 2027.0.0.13, 2026-12-18 (inheritance from a parent region, a branch hidden in one region, the sum over regions)"
   status: draft for review
 ---
@@ -114,10 +114,12 @@ Agenda 2063, Activity Level of a calibration branch held a stray 0.6787 entered 
 so Benin ignored every Template change to that cell in that scenario.
 
 To let the child inherit again, the child's cell must be **blank**, not a copy of the parent's
-expression. No tool can blank a cell: `set_expression` with an empty expression is refused ("No
-expression given"). Tell the user which cell to clear in LEAP (Analysis view, that region and
-scenario, delete the expression) and check afterwards with `get_expression`. For the same
-reason, think before writing a region's own value: it cannot be taken back through the tools.
+expression. Use `clear_expression` (branch, variable, scenario, region): it removes what was
+entered there, and its answer gives the expression now in force and confirms that it is
+inherited. `set_expression` with an empty expression is refused ("No expression given"). In
+LEAP before 2027.1 there is no `clear_expression`: tell the user which cell to clear in the
+Analysis view (that region and scenario, delete the expression) and check with
+`get_expression`.
 
 Also check scenarios: a value in the child's *Baseline* hides the Template's *Current Accounts*
 for every scenario under Baseline, in that region only.

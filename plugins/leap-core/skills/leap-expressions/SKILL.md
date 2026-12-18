@@ -4,7 +4,7 @@ description: Write, read and fix LEAP expressions correctly through the LEAP MCP
 metadata:
   author: Stockholm Environment Institute
   leap-version: "2026.9 or later"
-  mcp-tools: get_expression, get_branch, get_values, set_expression, set_expressions, search_help, read_help_topic, help_contents
+  mcp-tools: get_expression, get_branch, get_values, set_expression, set_expressions, clear_expression, search_help, read_help_topic, help_contents
   tested-on: Freedonia (sample area)
   status: draft for review
 ---
@@ -136,6 +136,9 @@ from an Excel range (section 10) or from the LEAP Cloud Data Server (section 11)
    none is entered and the answer says what is wrong with each.
 3. LEAP checks the expression. If it is refused, read the reason, look the function up, and
    correct it. Do not try variations blindly.
+   To take an entered expression away again, so that the cell inherits from its parent
+   scenario or region, use `clear_expression`. Do not enter a copy of the inherited expression:
+   that stays the cell's own value, and later changes to the parent will not reach it.
 4. Read back with `get_values` for a few years (the first scenario year, a middle year, the end
    year) and confirm the numbers are what the user asked for. Say what the values are.
 5. Results of that scenario and of every scenario inheriting from it are now out of date.
