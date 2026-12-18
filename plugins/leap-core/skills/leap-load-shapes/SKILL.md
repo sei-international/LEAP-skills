@@ -78,9 +78,9 @@ PeakLoadRatioFromYearlyShape.
 | `ShapeEqualEnergy` | System or demand Load Shape | Equal energy in every slice (unusual; ShapeFlat is normally wanted). |
 | `ShapeDefault` | System or demand Load Shape | The first shape in the Yearly Shapes library by its Order (`api_get` `YearlyShapes(i).Order` = 0), which need not be index 1. Confirm which shape is in use by checking one slice's value against Power Requirements ÷ Requirements in that slice. |
 | `YearlyShape(name)`, `YearlyShape(base, end)`, `YearlyShape(base, last historical, end)` | Any time-sliced variable | A named yearly shape; with two or three names LEAP interpolates slice by slice between the years. One name in a scenario is the end-year shape, interpolated from the Current Accounts shape. |
-| `InterpYearlyShape(y1, s1, y2, s2, ...)` / `InterpYearlyShapeNIV(...)` | Any time-sliced variable | Up to ten year/shape pairs. The NIV form does not take the base-year shape from Current Accounts. |
-| `TimeSliceValue(slice, v, ..., else)`, `TimeSliceGroupValue(group, v, ..., else)` | Any time-sliced variable | Values typed per slice or per group. |
-| `SeasonalValue`, `DailyValue`, `HourlyValue`, `IsSeasonalGrouping(name)`, `IsDailyGrouping`, `IsHourlyGrouping`, `SeasonID`, `DayID`, `HourID` | Any time-sliced variable, when the area has that grouping | Values or tests by season, day type or hourly period, for formulas. |
+| `InterpYearlyShape(y1, s1, y2, s2, ...)` / `InterpYearlyShapeNIV(...)` | Any time-sliced variable | Up to 50 year/shape pairs. The NIV form does not take the base-year shape from Current Accounts. |
+| `TimeSliceValue(slice, v, ..., else)` | Any time-sliced variable | Values typed per slice. |
+| `SeasonalValue`, `DailyValue`, `HourlyValue`, `IsSeason(name)`, `IsDay`, `IsHour`, `SeasonID`, `DayID`, `HourID` | Any time-sliced variable, when the area has that grouping | Values or tests by season, day type or hourly period, for formulas. |
 | `TimeSliceHours`, `TimeSliceCumulativeHours`, `TS` | Any time-sliced variable | Hours, cumulative hours and index of the slice being evaluated. |
 | `MaxTimeSlice(Branch:Variable)`, `MinTimeSlice(...)` | Any variable | The largest or smallest slice value of a time-sliced variable in each year. |
 | `ReadFromExcel(file, range)` or `(file, years, slices, values)` | Time-sliced variables | Reads years, slice names and values from a workbook; missing years are interpolated. |

@@ -37,7 +37,8 @@ IBC", "Using IBC", and the FAQ section "Emissions" and "Using IBC".
 
 Effect branches sit one level below the branch that burns or produces the fuel:
 
-- Demand: below each technology (the branch with a fuel and an energy intensity).
+- Demand: below each technology (the branch with a fuel and an energy intensity). For a stock
+  turnover or transport technology, below the fuel branch that LEAP makes under it.
 - Transformation: below feedstock fuels, auxiliary fuels and output fuels of a process.
 - Resources: Primary: factors here are the optional extraction-based accounting (emissions
   attributed to the producing area wherever they occur), not the standard territorial results.
@@ -102,7 +103,7 @@ mentions; it is a shortcut, not the standard accounting.)
 
 ## Non-energy sector effects
 
-With "Non Energy Sector Effect Loadings" ticked in Settings: Scope & Scale, a top-level **Non
+With "Non Energy Effects" ticked in Settings: Scope & Scale, a top-level **Non
 Energy** branch appears. Under it the user builds categories and effect branches; each effect
 branch holds the **total annual loading** (tonnes per year, as an expression), not a factor times
 energy. The variable is **Non Energy Effect Loading** (an annual mass per year) at Non Energy

@@ -167,13 +167,14 @@ at all. Report the growth as the product of its parts: households × urban share
 
 Every cell is searched for, not stored, when LEAP needs a value. Knowing the search order tells you
 where a value comes from and where a change must go. The help topic "Understanding Expression
-Inheritance" (section Concepts) has worked examples; `get_expression` reports where the expression
-it returns was found.
+Inheritance" (section Concepts) has worked examples; `get_expression` says whether the
+expression it returns is inherited (`inherited` true), not where from: to find the source, read
+the same cell in the scenarios and regions of the search order, in turn (see leap-scenarios).
 
 **Search order for a branch, variable, scenario and region:**
 
 1. The scenario itself. A non-blank expression here ends the search.
-2. The scenarios listed in the scenario's **First Inherits From** box (Manage Scenarios screen),
+2. The scenarios listed in the scenario's **Additional Scenarios** box (Manage Scenarios screen),
    in the order listed. This is how a scenario is built as a *package* of others: a Mitigation
    scenario that inherits first from Industry, Buildings and Transport measures.
 3. The scenarios that those scenarios in turn inherit from (a package of packages), each in order.
@@ -303,7 +304,7 @@ codes must be exact, and `set_expression` will refuse a code the server does not
   language.
 - Expressions that call scripts (`Call`) are refused through the assistant tools; say so.
 - Assuming a value comes from the parent scenario when it comes from a package scenario listed in
-  First Inherits From, or from a parent region.
+  Additional Scenarios, or from a parent region.
 - An Excel range with years and values side by side given as two ranges, or two ranges of
   different sizes, or values before years.
 - An LCDS code guessed from memory (series codes and flow codes must be exact).

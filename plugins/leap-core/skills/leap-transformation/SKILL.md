@@ -70,7 +70,7 @@ Take the exact names from `get_branch` at that branch; the ones below are as Fre
   `unit`, as percentages with unit `Percent`. `Maximum Availability` is both a data variable
   and a result of the same name: `get_values` and `show_in_leap` take the result in the Results
   view and the data variable elsewhere.
-- `Imports` and `Exports` at the module: gap filling and surplus.
+- `Imports into Module` and `Exports from Module` at the module: gap filling and surplus.
 - `Inputs` (feedstock use) at processes, by fuel with `filter` such as `Fuel=Coal Bituminous`.
 - `Module Energy Balance` for the whole picture in one table; `show_in_leap` with view Energy
   Balance and `read_view` for the system-wide picture in a year.

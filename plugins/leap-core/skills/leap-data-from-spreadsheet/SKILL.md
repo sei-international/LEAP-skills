@@ -29,9 +29,8 @@ total or absolute values, whether a blank means zero or unknown.
 1. `get_branches` under the relevant sector, `depth` 0, to list every branch once; `find_branches`
    for names in the table.
 2. `get_branch` for the target branches with scenario "Current Accounts": the variables, their
-   units and scales, and the existing expressions. The technology's fuel is not in the answer:
-   read it from the intensity unit and the branch name, or `api_get` on `Branches("full name")`,
-   before matching a survey fuel to a branch. Note the unit above the technologies: survey
+   units and scales, and the existing expressions. The technology's fuel is in the answer (`fuel`): read
+   it before matching a survey fuel to a branch. Note the unit above the technologies: survey
    percentages of households equal technology shares only when the category above is a 100%
    saturation.
 3. Build a mapping table (keep it in the conversation; the user must be able to check it). When

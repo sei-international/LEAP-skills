@@ -120,6 +120,15 @@ connected to LEAP's MCP server.
 | `leap-load-shapes` | Time slices, load shapes and yearly shapes, how dispatch uses them, reading time-sliced results. |
 | `leap-tags-indicators` | Tags and tag filters, indicator branches, user variables, for custom groupings and reporting. |
 | `leap-user-variables` | Defining user variables, units, visibility by branch type, tree position, tags and scenario, categories and colors, limits, Key Assumptions versus user variables, reading them in Results. |
+| `leap-new-area` | Starting a new area: what to ask first, `create_area`, years, scope, units and fuels, a first Demand structure and module, a baseline, a first calculation and balance check. Needs LEAP 2027.0 or later. |
+| `leap-scenarios` | The scenario tree as a whole: inheritance, additional scenarios and packages of measures, adding, renaming and deleting, which scenarios are calculated, housekeeping. Needs LEAP 2027.0 or later. |
+| `leap-versions-backup` | Saved and unsaved changes, saving a version before large changes, going back to one with `revert_version`, backups and sharing (the user's part), the log of changes. Needs LEAP 2027.0 or later. |
+| `leap-energy-balance` | Reading the Energy Balance: rows, columns and signs, putting it on screen and reading it, checking the base year against national statistics, tracing a wrong cell. Needs LEAP 2027.0 or later. |
+| `leap-resources-trade` | Resources, reserves and yields, imports and exports, unmet requirements, how module import and shortfall rules reach Resources, reading where a fuel came from. Needs LEAP 2027.0 or later. |
+| `leap-fuels` | The fuels of an area: properties and what each is used for, the fuel of a branch, adding a fuel by copying one, renaming and deleting, fuel groups. Needs LEAP 2027.0 or later. |
+| `leap-units` | Units, scaling factors and per-units of variables, converting results, what a unit change does and does not convert, units in expressions, the usual factor errors. Needs LEAP 2027.0 or later. |
+| `leap-transport` | Transport in depth: choosing activity analysis or vehicle stock turnover, the stock, sales, mileage and fuel economy variables, lifecycle profiles, calibration, policies, results. Needs LEAP 2027.0 or later. |
+| `leap-non-energy` | Emissions that do not come from burning fuel: the Non Energy part of the tree, effect loadings, an IPCC-sector structure, results beside energy emissions, costs. Needs LEAP 2027.0 or later. |
 
 Every skill was tried in a fresh assistant session on a sample area (Freedonia, which ships with
 LEAP, or a larger model where the subject needed one) and revised from the findings. Each

@@ -91,7 +91,7 @@ with the scenario the user cares about. Look at the branch type and its data var
   saturation (may add to more than 100%).
 - **Activity Level** in passenger-km or tonne-km with a **Final Energy Intensity** in a volume or
   energy unit per km: transport by the activity method (no vehicle stock).
-- **Stock**, **Sales**, **Device Lifetime**, vintages: stock-turnover method (vehicles, appliances).
+- **Stock**, **Sales**, survival profiles, vintages: stock-turnover method (vehicles, appliances).
 - **Useful Energy Intensity** with an efficiency: useful-energy method.
 - **Transport** branches with **Mileage** and **Fuel Economy**: transport stock-turnover.
 
