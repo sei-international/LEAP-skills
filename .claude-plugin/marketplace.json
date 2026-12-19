@@ -9,7 +9,13 @@
     {
       "name": "leap-core",
       "source": "./plugins/leap-core",
-      "description": "Reviewed and tested LEAP skills: orientation, expressions, scenarios, demand, transformation, results, reporting, costs, emissions, optimization, regions, uncertainty and more",
+      "description": "Reviewed and tested LEAP skills for everyday work: orientation, expressions, scenarios, demand, transformation, results, reporting, costs, emissions, the energy balance and more",
+      "category": "modeling"
+    },
+    {
+      "name": "leap-advanced",
+      "source": "./plugins/leap-advanced",
+      "description": "Reviewed and tested LEAP skills for specialist subjects: transport, multi-region models, optimization, uncertainty, load shapes, non-energy emissions, resources and trade, tags and indicators, user variables, milestones and demand structures",
       "category": "modeling"
     },
     {

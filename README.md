@@ -23,8 +23,8 @@ whether an assistant may read, change or calculate the model.
 
 ## Using the skills
 
-**Most LEAP users need nothing from this page.** LEAP installs the `leap-core` skills with the
-program and places them where Claude Code, Codex and Google Antigravity look, under your own user folder,
+**Most LEAP users need nothing from this page.** LEAP installs the `leap-core` and `leap-advanced` skills
+with the program and places them where Claude Code, Codex and Google Antigravity look, under your own user folder,
 the first time each LEAP version starts. The switch **Enable LEAP AI skills** on LEAP's
 Settings, Scripts & AI tab turns them on and off. LEAP's MCP server also offers every skill as a
 prompt, so an assistant connected to LEAP can use them without any files at all. Come here when
@@ -33,21 +33,24 @@ to use the skills in Claude.ai.
 
 ### Claude Code
 
-The repository is a Claude Code plugin marketplace with two plugins: `leap-core` (reviewed and
-tested skills) and `leap-community` (contributed skills awaiting review). In a Claude Code
+The repository is a Claude Code plugin marketplace with three plugins: `leap-core` (reviewed and
+tested skills for everyday work), `leap-advanced` (reviewed and tested skills for specialist
+subjects) and `leap-community` (contributed skills awaiting review). In a Claude Code
 session:
 
 ```
 /plugin marketplace add sei-international/LEAP-skills
 /plugin install leap-core@LEAP-skills
+/plugin install leap-advanced@LEAP-skills
 ```
 
-The second command opens the plugin's details, where you pick a scope and install. From a
+Each install command opens the plugin's details, where you pick a scope and install. From a
 shell, without a session:
 
 ```
 claude plugin marketplace add sei-international/LEAP-skills
 claude plugin install leap-core@LEAP-skills
+claude plugin install leap-advanced@LEAP-skills
 ```
 
 In the Claude desktop app, add the marketplace the same way in a local session, then use the
@@ -96,40 +99,40 @@ connected to LEAP's MCP server.
 
 ## The skills
 
-| Skill | What it covers |
-|---|---|
-| `leap-orientation` | Reading an unfamiliar area before doing anything: status, years, scenario tree, demand and supply structure, a few anchoring numbers, a written summary. |
-| `leap-expressions` | Writing, reading and fixing expressions: finding the right cell, Current Accounts versus scenarios, the implicit base-year value, shares and scales, references, checking after entry. |
-| `leap-build-scenario` | A policy or sensitivity scenario from agreement on what changes, through `add_scenario` and `set_expressions`, to calculation and a comparison against the baseline. |
-| `leap-demand-modeling` | The four demand methods and how to recognize them; reading a demand result back to its drivers; changing shares, intensities and stock data; adding branches; checks. |
-| `leap-demand-structures` | How to structure a demand tree: top-down to bottom-up, branch properties, balance data in user variables, final versus useful energy, technology-share approaches, the hybrid historical/projection pattern with calibration, template regions. |
-| `leap-transformation` | Modules, processes and fuels; the capacity, dispatch and reserve-margin variables; why a plant does not generate; adding capacity; load shapes; checks. |
-| `leap-results` | Which tool answers which question; result variable names, filters, units; putting views on screen; presenting numbers honestly. |
-| `leap-reporting` | From a calculated model to a report: chart set, favorites and overviews, exports, consistent units, writing the text. |
-| `leap-data-from-spreadsheet` | Mapping a table to cells, unit and scale conversion, bulk entry into Current Accounts, calibration against the Energy Balance. |
-| `leap-troubleshooting` | From LEAP's message to the cell: calculation errors, stale or odd results, Transformation and emissions gaps, optimization infeasibility, tool refusals, slow calculations. |
-| `leap-api-scripting` | Reaching the rest of LEAP through `api_describe`, `api_get`, `api_set` and `api_call`, and writing VBScript or Python scripts for the Script Editor or outside LEAP. |
-| `leap-lcds` | The LEAP Cloud Data Server: its data sets, the web service that lists and retrieves them, and the LEAP expression that links to a series. |
-| `leap-copy-move-branches` | Moving, copying and reordering branches in the tree with Branch.MoveTo, CopyTo, MoveUp and MoveDown: what travels with a branch, where each kind may go, and checks afterward. |
-| `leap-milestones` | Milestones on Results charts: what they are, listing, adding, changing and removing them, and the chart options that show them. |
-| `leap-uncertainty` | Stochastic (Monte Carlo-style) analysis: Vary and VaryGroup, the stochastic settings, running samples, reading statistics and percentiles. |
-| `leap-costs` | Cost data, costing settings and the cost boundary, social cost and cost-benefit results, MACC and levelized costs. |
-| `leap-emissions` | Emission factors and effect branches, GWP sets, non-energy effects, environment results, and the IBC air-pollution and health add-on. |
-| `leap-optimization` | Least-cost optimization with NEMO: modes, requirements, data, constraints, reading results, the infeasibility routine. |
-| `leap-multi-region` | Regions, a template region, region inheritance and groups, hiding branches by region, trade and transmission between regions, reading results per region or summed. |
-| `leap-model-review` | A read-only audit checklist for a whole area before it is used for a report, with a findings list. |
-| `leap-load-shapes` | Time slices, load shapes and yearly shapes, how dispatch uses them, reading time-sliced results. |
-| `leap-tags-indicators` | Tags and tag filters, indicator branches, user variables, for custom groupings and reporting. |
-| `leap-user-variables` | Defining user variables, units, visibility by branch type, tree position, tags and scenario, categories and colors, limits, Key Assumptions versus user variables, reading them in Results. |
-| `leap-new-area` | Starting a new area: what to ask first, `create_area`, years, scope, units and fuels, a first Demand structure and module, a baseline, a first calculation and balance check. |
-| `leap-scenarios` | The scenario tree as a whole: inheritance, additional scenarios and packages of measures, adding, renaming and deleting, which scenarios are calculated, housekeeping. |
-| `leap-versions-backup` | Saved and unsaved changes, saving a version before large changes, going back to one with `revert_version`, backups and sharing (the user's part), the log of changes. |
-| `leap-energy-balance` | Reading the Energy Balance: rows, columns and signs, putting it on screen and reading it, checking the base year against national statistics, tracing a wrong cell. |
-| `leap-resources-trade` | Resources, reserves and yields, imports and exports, unmet requirements, how module import and shortfall rules reach Resources, reading where a fuel came from. |
-| `leap-fuels` | The fuels of an area: properties and what each is used for, the fuel of a branch, adding a fuel by copying one, renaming and deleting, fuel groups. |
-| `leap-units` | Units, scaling factors and per-units of variables, converting results, what a unit change does and does not convert, units in expressions, the usual factor errors. |
-| `leap-transport` | Transport in depth: choosing activity analysis or vehicle stock turnover, the stock, sales, mileage and fuel economy variables, lifecycle profiles, calibration, policies, results. |
-| `leap-non-energy` | Emissions that do not come from burning fuel: the Non Energy part of the tree, effect loadings, an IPCC-sector structure, results beside energy emissions, costs. |
+| Skill | Plugin | What it covers |
+|---|---|---|
+| `leap-orientation` | core | Reading an unfamiliar area before doing anything: status, years, scenario tree, demand and supply structure, a few anchoring numbers, a written summary. |
+| `leap-expressions` | core | Writing, reading and fixing expressions: finding the right cell, Current Accounts versus scenarios, the implicit base-year value, shares and scales, references, checking after entry. |
+| `leap-build-scenario` | core | A policy or sensitivity scenario from agreement on what changes, through `add_scenario` and `set_expressions`, to calculation and a comparison against the baseline. |
+| `leap-demand-modeling` | core | The four demand methods and how to recognize them; reading a demand result back to its drivers; changing shares, intensities and stock data; adding branches; checks. |
+| `leap-demand-structures` | advanced | How to structure a demand tree: top-down to bottom-up, branch properties, balance data in user variables, final versus useful energy, technology-share approaches, the hybrid historical/projection pattern with calibration, template regions. |
+| `leap-transformation` | core | Modules, processes and fuels; the capacity, dispatch and reserve-margin variables; why a plant does not generate; adding capacity; load shapes; checks. |
+| `leap-results` | core | Which tool answers which question; result variable names, filters, units; putting views on screen; presenting numbers honestly. |
+| `leap-reporting` | core | From a calculated model to a report: chart set, favorites and overviews, exports, consistent units, writing the text. |
+| `leap-data-from-spreadsheet` | core | Mapping a table to cells, unit and scale conversion, bulk entry into Current Accounts, calibration against the Energy Balance. |
+| `leap-troubleshooting` | core | From LEAP's message to the cell: calculation errors, stale or odd results, Transformation and emissions gaps, optimization infeasibility, tool refusals, slow calculations. |
+| `leap-api-scripting` | core | Reaching the rest of LEAP through `api_describe`, `api_get`, `api_set` and `api_call`, and writing VBScript or Python scripts for the Script Editor or outside LEAP. |
+| `leap-lcds` | core | The LEAP Cloud Data Server: its data sets, the web service that lists and retrieves them, and the LEAP expression that links to a series. |
+| `leap-copy-move-branches` | core | Moving, copying and reordering branches in the tree with Branch.MoveTo, CopyTo, MoveUp and MoveDown: what travels with a branch, where each kind may go, and checks afterward. |
+| `leap-milestones` | advanced | Milestones on Results charts: what they are, listing, adding, changing and removing them, and the chart options that show them. |
+| `leap-uncertainty` | advanced | Stochastic (Monte Carlo-style) analysis: Vary and VaryGroup, the stochastic settings, running samples, reading statistics and percentiles. |
+| `leap-costs` | core | Cost data, costing settings and the cost boundary, social cost and cost-benefit results, MACC and levelized costs. |
+| `leap-emissions` | core | Emission factors and effect branches, GWP sets, non-energy effects, environment results, and the IBC air-pollution and health add-on. |
+| `leap-optimization` | advanced | Least-cost optimization with NEMO: modes, requirements, data, constraints, reading results, the infeasibility routine. |
+| `leap-multi-region` | advanced | Regions, a template region, region inheritance and groups, hiding branches by region, trade and transmission between regions, reading results per region or summed. |
+| `leap-model-review` | core | A read-only audit checklist for a whole area before it is used for a report, with a findings list. |
+| `leap-load-shapes` | advanced | Time slices, load shapes and yearly shapes, how dispatch uses them, reading time-sliced results. |
+| `leap-tags-indicators` | advanced | Tags and tag filters, indicator branches, user variables, for custom groupings and reporting. |
+| `leap-user-variables` | advanced | Defining user variables, units, visibility by branch type, tree position, tags and scenario, categories and colors, limits, Key Assumptions versus user variables, reading them in Results. |
+| `leap-new-area` | core | Starting a new area: what to ask first, `create_area`, years, scope, units and fuels, a first Demand structure and module, a baseline, a first calculation and balance check. |
+| `leap-scenarios` | core | The scenario tree as a whole: inheritance, additional scenarios and packages of measures, adding, renaming and deleting, which scenarios are calculated, housekeeping. |
+| `leap-versions-backup` | core | Saved and unsaved changes, saving a version before large changes, going back to one with `revert_version`, backups and sharing (the user's part), the log of changes. |
+| `leap-energy-balance` | core | Reading the Energy Balance: rows, columns and signs, putting it on screen and reading it, checking the base year against national statistics, tracing a wrong cell. |
+| `leap-resources-trade` | advanced | Resources, reserves and yields, imports and exports, unmet requirements, how module import and shortfall rules reach Resources, reading where a fuel came from. |
+| `leap-fuels` | core | The fuels of an area: properties and what each is used for, the fuel of a branch, adding a fuel by copying one, renaming and deleting, fuel groups. |
+| `leap-units` | core | Units, scaling factors and per-units of variables, converting results, what a unit change does and does not convert, units in expressions, the usual factor errors. |
+| `leap-transport` | advanced | Transport in depth: choosing activity analysis or vehicle stock turnover, the stock, sales, mileage and fuel economy variables, lifecycle profiles, calibration, policies, results. |
+| `leap-non-energy` | advanced | Emissions that do not come from burning fuel: the Non Energy part of the tree, effect loadings, an IPCC-sector structure, results beside energy emissions, costs. |
 
 Every skill was tried in a fresh assistant session on a sample area (Freedonia, which ships with
 LEAP, or a larger model where the subject needed one) and revised from the findings. Each
@@ -139,8 +142,9 @@ marked `draft for review`; please report what does not work.
 ## Repository layout
 
 ```
-.claude-plugin/marketplace.json     the marketplace: lists the two plugins
-plugins/leap-core/                  reviewed and tested skills
+.claude-plugin/marketplace.json     the marketplace: lists the three plugins
+plugins/leap-core/                  reviewed and tested skills for everyday work
+plugins/leap-advanced/              reviewed and tested skills for specialist subjects
 plugins/leap-community/             contributed skills, awaiting review
 scripts/validate_skills.py          the check that runs on every pull request
 ```
