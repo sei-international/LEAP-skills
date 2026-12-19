@@ -112,7 +112,6 @@ connected to LEAP's MCP server.
 | `leap-data-from-spreadsheet` | core | Mapping a table to cells, unit and scale conversion, bulk entry into Current Accounts, calibration against the Energy Balance. |
 | `leap-troubleshooting` | core | From LEAP's message to the cell: calculation errors, stale or odd results, Transformation and emissions gaps, optimization infeasibility, tool refusals, slow calculations. |
 | `leap-api-scripting` | core | Reaching the rest of LEAP through `api_describe`, `api_get`, `api_set` and `api_call`, and writing VBScript or Python scripts for the Script Editor or outside LEAP. |
-| `leap-lcds` | core | The LEAP Cloud Data Server: its data sets, the web service that lists and retrieves them, and the LEAP expression that links to a series. |
 | `leap-copy-move-branches` | core | Moving, copying and reordering branches in the tree with Branch.MoveTo, CopyTo, MoveUp and MoveDown: what travels with a branch, where each kind may go, and checks afterward. |
 | `leap-milestones` | advanced | Milestones on Results charts: what they are, listing, adding, changing and removing them, and the chart options that show them. |
 | `leap-uncertainty` | advanced | Stochastic (Monte Carlo-style) analysis: Vary and VaryGroup, the stochastic settings, running samples, reading statistics and percentiles. |
@@ -144,11 +143,9 @@ marked `draft for review`; please report what does not work.
 The skills hold no programs and send nothing anywhere by themselves. They tell an assistant how
 to use LEAP's MCP server, which is part of LEAP and runs on your own computer.
 
-One skill, `leap-lcds`, also describes the LEAP Cloud Data Server, SEI's public web service of
-open national statistics at `https://leap.sei.org/dataserver/dataserver.dll`. An assistant
-following it may send requests to that address. A request names a data set, a country and the
-series wanted; it carries nothing from your model. No key or account is needed. The server
-keeps a log of the requests it receives, for more than 30 days.
+The plugins hold no skill that sends requests to an outside service. One further skill,
+`leap-lcds`, about SEI's LEAP Cloud Data Server, is installed with LEAP itself and is not part of
+these plugins.
 
 ## Repository layout
 
