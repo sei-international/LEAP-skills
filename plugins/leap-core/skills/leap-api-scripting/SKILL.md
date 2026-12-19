@@ -1,6 +1,6 @@
 ---
 name: leap-api-scripting
-description: Help a LEAP user automate LEAP with its programming interface (API): write or fix a VBScript or Python script for LEAP's Script Editor or for running outside LEAP, reach parts of the area the MCP tools do not cover through api_describe, api_get, api_set and api_call, or explain an API member. Use when the user mentions scripts, VBScript, Python, the Script Editor, COM, automation, batch runs, or asks for something no other tool does (time slices, tags, units, effects, user variables, settings, versions, bulk structural changes).
+description: "Help a LEAP user automate LEAP with its programming interface (API): write or fix a VBScript or Python script for LEAP's Script Editor or for running outside LEAP, reach parts of the area the MCP tools do not cover through api_describe, api_get, api_set and api_call, or explain an API member. Use when the user mentions scripts, VBScript, Python, the Script Editor, COM, automation, batch runs, or asks for something no other tool does (time slices, tags, units, effects, user variables, settings, versions, bulk structural changes)."
 metadata:
   author: Stockholm Environment Institute
   leap-version: "2026.9 or later"

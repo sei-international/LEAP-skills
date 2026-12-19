@@ -1,6 +1,6 @@
 ---
 name: leap-tags-indicators
-description: Custom groupings and custom reporting in a LEAP area through the LEAP MCP tools: tags on branches, tag groups, tag filters in expressions and results, indicator branches and user variables. Use when the user wants to tag or label branches, group technologies (clean, efficient, renewable, existing versus new), report a sector or a set of technologies that is spread across the tree, build an indicator (per capita, intensity indicator, share of renewables, an NDC or SDG target), or add a user variable (custom variable) to branches; or asks what a tag, a tag group, an indicator branch or a user variable is and how to read one.
+description: "Custom groupings and custom reporting in a LEAP area through the LEAP MCP tools: tags on branches, tag groups, tag filters in expressions and results, indicator branches and user variables. Use when the user wants to tag or label branches, group technologies (clean, efficient, renewable, existing versus new), report a sector or a set of technologies that is spread across the tree, build an indicator (per capita, intensity indicator, share of renewables, an NDC or SDG target), or add a user variable (custom variable) to branches; or asks what a tag, a tag group, an indicator branch or a user variable is and how to read one."
 metadata:
   author: Stockholm Environment Institute
   leap-version: "2026.9 or later"

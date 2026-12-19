@@ -1,6 +1,6 @@
 ---
 name: leap-emissions
-description: Model emissions and air pollution in LEAP through the MCP tools: greenhouse gas and CO2 or CO2e totals, emission factors and pollutant loadings at technologies and processes, IPCC Tier 1 defaults, global warming potentials (GWP) and time horizons, non-energy sector emissions, and the IBC (Impact Benefits Calculator) add-on for air pollution, PM2.5 concentrations and health impacts. Use when the user mentions emissions, greenhouse gas, GHG, CO2, CO2e, carbon, emission factor, pollutant, air pollution, PM2.5, black carbon, health impacts, premature deaths, IBC or GWP.
+description: "Model emissions and air pollution in LEAP through the MCP tools: greenhouse gas and CO2 or CO2e totals, emission factors and pollutant loadings at technologies and processes, IPCC Tier 1 defaults, global warming potentials (GWP) and time horizons, non-energy sector emissions, and the IBC (Impact Benefits Calculator) add-on for air pollution, PM2.5 concentrations and health impacts. Use when the user mentions emissions, greenhouse gas, GHG, CO2, CO2e, carbon, emission factor, pollutant, air pollution, PM2.5, black carbon, health impacts, premature deaths, IBC or GWP."
 metadata:
   author: Stockholm Environment Institute
   leap-version: "2026.9 or later"

@@ -1,5 +1,6 @@
 {
   "name": "leap-core",
+  "version": "1.0.0",
   "displayName": "LEAP core skills",
   "description": "Skills that teach an AI assistant how to do energy and emissions modeling tasks in LEAP through the LEAP MCP server: orientation, expressions, scenarios, demand, transformation, results, reporting, costs, emissions, optimization and more.",
   "author": {

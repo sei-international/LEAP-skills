@@ -1,6 +1,6 @@
 ---
 name: leap-troubleshooting
-description: Diagnose problems in a LEAP model or in working with LEAP through the MCP tools: a calculation that stops with an error, shares that do not sum to 100, "no results available", results that look wrong or out of date, a plant that does not generate, emissions missing, a tool that refuses, LEAP busy or waiting on a message, slow calculations, optimization infeasible. Use when the user reports an error message, an unexpected number or something that "doesn't work" in LEAP.
+description: Diagnose problems in a LEAP model or in working with LEAP through the MCP tools - a calculation that stops with an error, shares that do not sum to 100, "no results available", results that look wrong or out of date, a plant that does not generate, emissions missing, a tool that refuses, LEAP busy or waiting on a message, slow calculations, optimization infeasible. Use when the user reports an error message, an unexpected number or something that "doesn't work" in LEAP.
 metadata:
   author: Stockholm Environment Institute
   leap-version: "2026.9 or later"

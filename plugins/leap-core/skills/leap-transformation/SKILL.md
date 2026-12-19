@@ -1,6 +1,6 @@
 ---
 name: leap-transformation
-description: Understand or change the Transformation (supply) part of a LEAP model through the LEAP MCP tools: electricity generation, transmission and distribution, refining, charcoal making and other modules. Use when the user asks why a plant does or does not generate, how to add capacity, what a dispatch rule does, how imports and shortfalls arise, how the reserve margin works, or what optimization changes. Covers modules and their order, processes, feedstock and output fuels, efficiency, capacity (exogenous, endogenous, optimized), dispatch rules, load shapes and the checks that find the usual problems.
+description: "Understand or change the Transformation (supply) part of a LEAP model through the LEAP MCP tools: electricity generation, transmission and distribution, refining, charcoal making and other modules. Use when the user asks why a plant does or does not generate, how to add capacity, what a dispatch rule does, how imports and shortfalls arise, how the reserve margin works, or what optimization changes. Covers modules and their order, processes, feedstock and output fuels, efficiency, capacity (exogenous, endogenous, optimized), dispatch rules, load shapes and the checks that find the usual problems."
 metadata:
   author: Stockholm Environment Institute
   leap-version: "2026.9 or later"
