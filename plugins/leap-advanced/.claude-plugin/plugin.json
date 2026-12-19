@@ -2,7 +2,7 @@
   "name": "leap-advanced",
   "version": "1.0.0",
   "displayName": "LEAP advanced skills",
-  "description": "Skills that teach an AI assistant specialist subjects in LEAP through the LEAP MCP server: transport, multi-region models, optimization, uncertainty, load shapes, non-energy emissions, resources and trade, tags and indicators, user variables, milestones and demand structures. A companion to the leap-core plugin.",
+  "description": "Skills that teach an AI assistant specialist subjects in LEAP, the Low Emissions Analysis Platform, through the LEAP MCP server: transport, multi-region models, optimization, uncertainty, load shapes, non-energy emissions, resources and trade, tags and indicators, user variables, milestones and demand structures. Requires LEAP 2027.1.0.0 or later. A companion to the leap-core plugin.",
   "author": {
     "name": "Stockholm Environment Institute",
     "url": "https://leap.sei.org"

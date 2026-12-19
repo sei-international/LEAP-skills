@@ -2,7 +2,7 @@
   "name": "leap-core",
   "version": "1.0.0",
   "displayName": "LEAP core skills",
-  "description": "Skills that teach an AI assistant how to do energy and emissions modeling tasks in LEAP through the LEAP MCP server: orientation, expressions, scenarios, demand, transformation, results, reporting, costs, emissions, the energy balance and more. Specialist subjects are in the leap-advanced plugin.",
+  "description": "Skills that teach an AI assistant how to do energy and emissions modeling tasks in LEAP, the Low Emissions Analysis Platform, through the LEAP MCP server: orientation, expressions, scenarios, demand, transformation, results, reporting, costs, emissions, the energy balance and more. Requires LEAP 2027.1.0.0 or later. Specialist subjects are in the leap-advanced plugin.",
   "author": {
     "name": "Stockholm Environment Institute",
     "url": "https://leap.sei.org"
