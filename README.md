@@ -139,6 +139,16 @@ LEAP, or a larger model where the subject needed one) and revised from the findi
 file's `tested-on` line in the front matter says what was and was not exercised. All are still
 marked `draft for review`; please report what does not work.
 
+## Outside services
+
+The skills hold no programs and send nothing anywhere by themselves. They tell an assistant how
+to use LEAP's MCP server, which is part of LEAP and runs on your own computer.
+
+One skill, `leap-lcds`, also describes the LEAP Cloud Data Server, SEI's public web service of
+open national statistics at `https://leap.sei.org/dataserver/dataserver.dll`. An assistant
+following it may send requests to that address. A request names a data set, a country and the
+series wanted; it carries nothing from your model. No key or account is needed.
+
 ## Repository layout
 
 ```
