@@ -147,7 +147,8 @@ to use LEAP's MCP server, which is part of LEAP and runs on your own computer.
 One skill, `leap-lcds`, also describes the LEAP Cloud Data Server, SEI's public web service of
 open national statistics at `https://leap.sei.org/dataserver/dataserver.dll`. An assistant
 following it may send requests to that address. A request names a data set, a country and the
-series wanted; it carries nothing from your model. No key or account is needed.
+series wanted; it carries nothing from your model. No key or account is needed. The server
+keeps a log of the requests it receives, for more than 30 days.
 
 ## Repository layout
 
